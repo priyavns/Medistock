@@ -157,6 +157,31 @@ cursor: pointer;
 background: #0b5f59;
 }
 
+.login-box button:disabled {
+background: #0b5f59;
+cursor: wait;
+}
+
+.button-spinner {
+display: inline-block;
+width: 15px;
+height: 15px;
+margin-right: 8px;
+vertical-align: -3px;
+border: 2px solid rgba(255, 255, 255, 0.45);
+border-top-color: white;
+border-radius: 50%;
+animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-spinner { animation-duration: 1.5s; }
+}
+
 .register-text {
 text-align: center;
 margin-top: 22px;

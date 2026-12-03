@@ -56,6 +56,15 @@ async function login() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
   if (!username || !password) return alert("Enter username and password");
+  const button = document.getElementById("loginButton");
+  const spinner = button.querySelector(".button-spinner");
+  const label = button.querySelector(".button-label");
+  if (button.disabled) return;
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  spinner.hidden = false;
+  label.textContent = "Logging in...";
+  let loginSucceeded = false;
   try {
     const data = await apiRequest("/login", {
       method: "POST",
@@ -63,9 +72,17 @@ async function login() {
     });
     sessionStorage.setItem("medistockUser", JSON.stringify(data.user));
     sessionStorage.setItem("medistockToken", data.token);
+    loginSucceeded = true;
     window.location.href = "dashboard.html";
   } catch (error) {
     showError(error);
+  } finally {
+    if (!loginSucceeded) {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      spinner.hidden = true;
+      label.textContent = "Login";
+    }
   }
 }
 
