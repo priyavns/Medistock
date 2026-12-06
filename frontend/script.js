@@ -270,6 +270,19 @@ function escapeHtml(value) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    const loginButton = document.getElementById("loginButton");
+    const loginSpinner = loginButton.querySelector(".button-spinner");
+    loginButton.disabled = false;
+    loginButton.removeAttribute("aria-busy");
+    loginSpinner.hidden = true;
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      login();
+    });
+  }
+
   const tbody = document.getElementById("medicineTableBody");
   if (tbody) {
     const user = JSON.parse(sessionStorage.getItem("medistockUser") || "null");

@@ -38,22 +38,26 @@
 
           <p class="login-subtitle">Login to your MediStock account</p>
 
-          <label for="username">UserId</label>
+          <form id="loginForm">
+            <label for="username">UserId</label>
 
-          <input type="text" id="username" placeholder="Enter your UserId" />
+            <input type="text" id="username" name="username" placeholder="Enter your UserId" autocomplete="username" />
 
-          <label for="password">Password</label>
+            <label for="password">Password</label>
 
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-          />
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
 
-          <button id="loginButton" type="button" onclick="login()">
-            <span class="button-spinner" aria-hidden="true" hidden></span>
-            <span class="button-label">Login</span>
-          </button>
+            <button id="loginButton" type="submit">
+              <span class="button-spinner" aria-hidden="true" hidden></span>
+              <span class="button-label">Login</span>
+            </button>
+          </form>
 
           <p class="register-text">
             Don't have an account?
