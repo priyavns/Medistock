@@ -140,6 +140,47 @@ border-color: #0f766e;
 background: white;
 }
 
+.password-field {
+position: relative;
+}
+
+.password-field input {
+padding-right: 68px;
+}
+
+.login-box .password-toggle {
+position: absolute;
+top: 50%;
+right: 8px;
+width: auto;
+padding: 4px 8px;
+margin: 0;
+transform: translateY(-50%);
+border-radius: 4px;
+background: transparent;
+color: #0f766e;
+font-size: 13px;
+}
+
+.login-box .password-toggle:hover {
+background: transparent;
+color: #0b5f59;
+}
+
+.password-toggle svg {
+display: block;
+width: 20px;
+height: 20px;
+}
+
+.password-toggle .eye-slash {
+display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+display: block;
+}
+
 .login-box button {
 width: 100%;
 padding: 14px;

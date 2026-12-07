@@ -287,6 +287,20 @@ function escapeHtml(value) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const passwordToggle = document.getElementById("passwordToggle");
+  if (passwordToggle) {
+    const passwordInput = document.getElementById("password");
+    passwordToggle.addEventListener("click", () => {
+      const isVisible = passwordInput.type === "text";
+      passwordInput.type = isVisible ? "password" : "text";
+      passwordToggle.setAttribute(
+        "aria-label",
+        isVisible ? "Show password" : "Hide password",
+      );
+      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+    });
+  }
+
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     const loginButton = document.getElementById("loginButton");
