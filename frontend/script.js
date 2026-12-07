@@ -31,6 +31,8 @@ function showError(error) {
 }
 
 async function registerUser() {
+  const button = document.getElementById("registerButton");
+  if (button.disabled) return;
   const username = document.getElementById("registerUsername").value.trim();
   const email = document.getElementById("registerEmail").value.trim();
   const password = document.getElementById("registerPassword").value;
@@ -40,15 +42,30 @@ async function registerUser() {
   if (password !== confirmPassword) return alert("Passwords do not match");
   if (password.length < 8)
     return alert("Password must contain at least 8 characters");
+  const spinner = button.querySelector(".button-spinner");
+  const label = button.querySelector(".button-label");
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  spinner.hidden = false;
+  label.textContent = "Registering...";
+  let registrationSucceeded = false;
   try {
     await apiRequest("/register", {
       method: "POST",
       body: formBody({ username, email, password }),
     });
+    registrationSucceeded = true;
     alert("Registration successful! Please log in.");
     window.location.href = "index.html";
   } catch (error) {
     showError(error);
+  } finally {
+    if (!registrationSucceeded) {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      spinner.hidden = true;
+      label.textContent = "Register User";
+    }
   }
 }
 

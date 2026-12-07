@@ -72,7 +72,10 @@
             placeholder="Confirm your password"
           />
 
-          <button onclick="registerUser()">Register User</button>
+          <button id="registerButton" type="button" onclick="registerUser()">
+            <span class="button-spinner" aria-hidden="true" hidden></span>
+            <span class="button-label">Register User</span>
+          </button>
 
           <p class="register-text">
             Already have an account?
