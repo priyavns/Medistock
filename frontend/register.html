@@ -58,19 +58,49 @@
 
           <label for="registerPassword">Password</label>
 
-          <input
-            type="password"
-            id="registerPassword"
-            placeholder="Enter your password"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Enter your password"
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              aria-controls="registerPassword"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.25 12s3.5-6.25 9.75-6.25S21.75 12 21.75 12s-3.5 6.25-9.75 6.25S2.25 12 2.25 12Z" />
+                <circle cx="12" cy="12" r="2.75" />
+                <path class="eye-slash" d="m3 3 18 18" />
+              </svg>
+            </button>
+          </div>
 
           <label for="confirmPassword">Confirm Password</label>
 
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-          />
+          <div class="password-field">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              aria-controls="confirmPassword"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.25 12s3.5-6.25 9.75-6.25S21.75 12 21.75 12s-3.5 6.25-9.75 6.25S2.25 12 2.25 12Z" />
+                <circle cx="12" cy="12" r="2.75" />
+                <path class="eye-slash" d="m3 3 18 18" />
+              </svg>
+            </button>
+          </div>
 
           <button id="registerButton" type="button" onclick="registerUser()">
             <span class="button-spinner" aria-hidden="true" hidden></span>

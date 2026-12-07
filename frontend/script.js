@@ -287,9 +287,11 @@ function escapeHtml(value) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const passwordToggle = document.getElementById("passwordToggle");
-  if (passwordToggle) {
-    const passwordInput = document.getElementById("password");
+  document.querySelectorAll(".password-toggle").forEach((passwordToggle) => {
+    const passwordInput = document.getElementById(
+      passwordToggle.getAttribute("aria-controls"),
+    );
+    if (!passwordInput) return;
     passwordToggle.addEventListener("click", () => {
       const isVisible = passwordInput.type === "text";
       passwordInput.type = isVisible ? "password" : "text";
@@ -299,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       passwordToggle.setAttribute("aria-pressed", String(!isVisible));
     });
-  }
+  });
 
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
