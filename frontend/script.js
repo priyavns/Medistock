@@ -297,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
       passwordInput.type = isVisible ? "password" : "text";
       passwordToggle.setAttribute(
         "aria-label",
-        isVisible ? "Show password" : "Hide password",
+        isVisible ? "Show pass" : "Hide pass",
       );
       passwordToggle.setAttribute("aria-pressed", String(!isVisible));
     });
