@@ -26,6 +26,17 @@ async function apiRequest(path, options = {}) {
 function formBody(values) {
   return new URLSearchParams(values).toString();
 }
+function formatDashboardDate(date = new Date()) {
+  const day = date.getDate();
+  const suffix =
+    day % 100 >= 11 && day % 100 <= 13
+      ? "th"
+      : ({ 1: "st", 2: "nd", 3: "rd" }[day % 10] || "th");
+  return `${day}${suffix} ${date.toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  })}`;
+}
 function showError(error) {
   alert(error.message || "Something went wrong");
 }
@@ -332,6 +343,12 @@ document.addEventListener("DOMContentLoaded", () => {
           : "Good evening";
     document.getElementById("welcomeHeading").textContent =
       `${greeting}, ${user.username}`;
+    const now = new Date();
+    const dateElement = document.getElementById("currentDate");
+    dateElement.querySelector("span").textContent = formatDashboardDate(now);
+    dateElement.dateTime = `${now.getFullYear()}-${String(
+      now.getMonth() + 1,
+    ).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     document.getElementById("loggedInUser").innerHTML =
       `${escapeHtml(user.username)}<small>Administrator</small>`;
     loadMedicines();
